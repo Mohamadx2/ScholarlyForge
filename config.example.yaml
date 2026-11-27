@@ -1,0 +1,40 @@
+# ScholarlyForge configuration
+
+# Local inference backend
+backend: ollama          # currently only "ollama" supported
+ollama_base_url: http://localhost:11434
+
+# Models (adjust to what you have installed)
+models:
+  critic: "qwen2.5:14b"          # stronger reasoning
+  style_editor: "qwen2.5:14b"    # can be same or different
+  voice_refiner: "llama3.1:8b"   # lighter / differently prompted
+
+# Long-running session defaults
+session:
+  max_hours: 6
+  cycles_per_hour_target: 1.5    # soft target; actual speed depends on hardware
+  min_cycle_interval_minutes: 25
+  sleep_between_cycles_seconds: 30
+
+# Quality / stopping criteria (Phase 2+)
+stopping:
+  max_cycles: 12
+  plateau_threshold: 0.03        # stop if quality signal improves less than this
+
+# Document handling
+document:
+  max_section_tokens: 3500
+  overlap_tokens: 200
+
+# Objectives (high-level goals the system pursues)
+objectives:
+  - "Improve overall argumentative structure and logical flow"
+  - "Elevate academic register and precision of language"
+  - "Preserve the author's distinctive voice and avoid sterile AI phrasing"
+  - "Strengthen transitions and paragraph coherence"
+
+# Output
+output:
+  directory: "./runs"
+  keep_all_versions: true
